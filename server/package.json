@@ -1,0 +1,33 @@
+{
+  "name": "support-ticket-server",
+  "version": "1.0.0",
+  "description": "Backend API for Support Ticket Management System",
+  "main": "server.js",
+  "scripts": {
+    "dev": "nodemon server.js",
+    "start": "node server.js",
+    "db:migrate": "knex migrate:latest --knexfile src/db/knexfile.js",
+    "db:seed": "knex seed:run --knexfile src/db/knexfile.js",
+    "db:setup": "npm run db:migrate && npm run db:seed",
+    "db:reset": "rm -f data/tickets.db && npm run db:setup",
+    "test": "NODE_ENV=test jest --forceExit --detectOpenHandles --verbose"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.8.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.5.0",
+    "express": "^4.21.2",
+    "knex": "^3.1.0",
+    "morgan": "^1.10.0"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "nodemon": "^3.1.9",
+    "supertest": "^7.1.0"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "testMatch": ["<rootDir>/tests/**/*.test.js"],
+    "setupFilesAfterEnv": ["<rootDir>/tests/setup.js"]
+  }
+}
